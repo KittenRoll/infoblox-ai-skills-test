@@ -1,0 +1,16 @@
+ip,ip_valid,ip_version,subnet_cidr,reverse_ptr,hostname,hostname_valid,fqdn,fqdn_consistent,mac,mac_valid,owner,owner_email,owner_team,device_type,device_type_confidence,site,site_normalized,source_row_id,normalization_steps,notes
+192.168.10.5,true,4,192.168.10.0/24,5.10.168.192.in-addr.arpa,host-01,true,,true,AA:BB:CC:DD:EE:FF,true,priya (platform) priya@corp.example.com,priya@corp.example.com,platform,server,high,BLR Campus,blr_campus,1,ip_trim|ip_parse|ip_normalize|leading_zeros_removed,db host
+10.0.1.300,false,,,,host-02,true,host-02.local,true,11:22:33:44:55:66,true,ops,,ops,,,HQ Bldg 1,hq_bldg_1,2,ip_trim|ip_invalid_octet_out_of_range,edge gw?
+10.0.1,false,,,,host-03,true,,true,AA:BB:CC:DD:EE:FF,true,jane@corp.example.com,jane@corp.example.com,,switch,medium,HQ-BUILDING-1,hq_building_1,3,ip_trim|ip_invalid_wrong_part_count,
+10.0.1.1.2,false,,,,printer-01,true,,true,00:11:22:33:44:55,true,Facilities,,facilities,printer,high,HQ,hq,4,ip_trim|ip_invalid_wrong_part_count,
+fe80::1%eth0,false,6,,,iot-cam-01,true,,true,00:AA:BB:CC:DD:EE,true,sec,,sec,iot,high,Lab-1,lab_1,5,ip_trim|ip_invalid_ipv6_detected,camera PoE on port 3
+127.0.0.1,true,4,,1.0.0.127.in-addr.arpa,local-test,true,,true,,false,,,,,,N/A,n/a,6,ip_trim|ip_parse|ip_normalize,
+169.254.10.20,true,4,,20.10.254.169.in-addr.arpa,host-apipa,true,,true,,false,,,,,,,,7,ip_trim|ip_parse|ip_normalize,
+10.10.10.10,true,4,10.10.10.0/24,10.10.10.10.in-addr.arpa,srv-10,true,,true,,false,platform,,platform,server,high,BLR campus,blr_campus,8,ip_trim|ip_parse|ip_normalize,
+abc.def.ghi.jkl,false,,,,badhost,true,,true,,false,,,,,,,,9,ip_trim|ip_invalid_non_numeric,
+192.168.1.-1,false,,,,neg,true,,true,,false,,,,,,,,10,ip_trim|ip_invalid_negative_octet,
+192.168.1.255,true,4,192.168.1.0/24,255.1.168.192.in-addr.arpa,bcast,true,,true,,false,,,,,,,,11,ip_trim|ip_parse|ip_normalize,Potential broadcast
+192.168.1.0,true,4,192.168.1.0/24,0.1.168.192.in-addr.arpa,netid,true,,true,,false,,,,,,,,12,ip_trim|ip_parse|ip_normalize,Potential network id
+8.8.8.8,true,4,,8.8.8.8.in-addr.arpa,dns-google,true,,true,,false,,,,router,medium,DC-1,dc_1,13,ip_trim|ip_parse|ip_normalize,
+10.10.10.10,true,4,10.10.10.0/24,10.10.10.10.in-addr.arpa,host-10,true,,true,,false,,,,server,high,,,14,ip_trim|ip_parse|ip_normalize|leading_zeros_removed,
+N/A,false,,,,missing-ip,true,,true,,false,,,,,,,,15,ip_trim|ip_invalid_missing,
